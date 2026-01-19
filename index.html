@@ -1,153 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Spiral of Transformation</title>
-  <meta name="description" content="Animated SVG spiral with drawing and breathing animations." />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      height: 100%;
-      background: transparent;
-    }
-
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    #spiral-container {
-      width: 100%;
-      max-width: 800px;
-      height: 1200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Animated spiral path */
-    .spiral-path {
-      fill: none;
-      stroke: #540538;
-      /* Responsive stroke width */
-      stroke-width: clamp(8px, 1.5vw, 14px);
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke; /* ensure stroke doesn't scale when SVG scales */
-      transform-box: fill-box;
-      transform-origin: center center;
-      /* draw + breathe */
-      animation: draw-spiral 3s ease-in-out forwards, breathe 6s ease-in-out 3s infinite;
-    }
-
-    /* Draw animation (uses pathLength set on the path) */
-    @keyframes draw-spiral {
-      from {
-        stroke-dashoffset: 6000;
-        opacity: 0.3;
-      }
-      to {
-        stroke-dashoffset: 0;
-        opacity: 1;
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spiral Studio | Generative Art</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0",
+        "path": "https://aistudiocdn.com/path@^0.12.7",
+        "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.0.4",
+        "vite": "https://aistudiocdn.com/vite@^7.1.10",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.545.0",
+        "gifshot": "https://esm.sh/gifshot@^0.4.5"
       }
     }
-
-    /* Breathing animation */
-    @keyframes breathe {
-      0%, 100% {
-        opacity: 0.9;
-        filter: drop-shadow(0 0 10px rgba(84, 5, 56, 0.25));
-      }
-      50% {
-        opacity: 1;
-        filter: drop-shadow(0 0 20px rgba(212, 175, 122, 0.45));
-      }
-    }
-
-    /* Slow rotation utility — apply to a wrapper if you want rotation */
-    @keyframes rotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .rotate-slow {
-      animation: rotate 120s linear infinite;
-      transform-origin: center center;
-    }
-
-    /* Respect user preference for reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .spiral-path,
-      .rotate-slow {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div id="spiral-container" aria-hidden="false">
-    <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="spiralTitle spiralDesc">
-      <title id="spiralTitle">Spiral of Transformation</title>
-      <desc id="spiralDesc">A seven-loop decorative spiral that is drawn and gently breathes with a subtle glow.</desc>
-
-      <!-- Spiral path with 7 loops -->
-      <path
-        class="spiral-path"
-        d="
-          M 400 1020
-          C 180 1020, 180 980, 400 980
-          C 620 980, 620 1020, 400 1020
-          C 680 1020, 700 950, 680 880
-          C 680 860, 500 840, 400 840
-          C 300 840, 120 860, 120 880
-          C 120 900, 120 880, 120 860
-          C 100 820, 140 760, 160 720
-          C 160 700, 250 680, 400 680
-          C 550 680, 640 700, 640 720
-          C 640 740, 640 720, 640 700
-          C 660 660, 680 600, 660 560
-          C 660 540, 550 520, 400 520
-          C 250 520, 140 540, 140 560
-          C 140 580, 140 560, 140 540
-          C 120 500, 160 440, 180 400
-          C 180 380, 270 360, 400 360
-          C 530 360, 620 380, 620 400
-          C 620 420, 620 400, 620 380
-          C 640 340, 660 280, 640 240
-          C 640 220, 540 200, 400 200
-          C 260 200, 160 220, 160 240
-          C 160 260, 160 240, 160 220
-          C 140 180, 180 120, 200 80
-          C 200 60, 300 40, 400 40
-          C 500 40, 600 60, 600 80
-          C 600 100, 600 80, 600 60
-          C 620 40, 580 20, 480 10
-          C 450 5, 420 5, 400 10
-          C 380 15, 360 20, 350 30
-          C 340 40, 340 50, 350 60
-          C 360 70, 380 75, 400 75
-          C 420 75, 430 70, 435 60
-        "
-        pathLength="6000"
-        stroke-dasharray="6000"
-        stroke-dashoffset="6000"
-      />
-    </svg>
-  </div>
-</body>
+    </script>
+    <link rel="stylesheet" href="/index.css">
+  </head>
+  <body class="bg-black text-white">
+    <div id="root"></div>
+    <!-- load the browser-friendly JS (no build step required) -->
+    <script type="module" src="/index.js"></script>
+  </body>
 </html>
